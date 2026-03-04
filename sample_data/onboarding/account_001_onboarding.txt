@@ -1,0 +1,51 @@
+ONBOARDING CALL TRANSCRIPT
+Date: 2024-02-05
+Account: FlameGuard Fire Protection (account_001)
+Participants: Clara Onboarding Specialist, John Miller (Operations Manager)
+
+---
+
+Specialist: Great, John. Let's lock everything down. We'll go through each area.
+
+John: Ready.
+
+Specialist: Business hours — you said Monday to Friday, 7 AM to 5 PM Eastern?
+
+John: Correct. But I realize I was wrong — it's 7:30 AM, not 7 AM. We open at 7:30.
+
+Specialist: Got it, 7:30 AM to 5 PM Eastern, Monday through Friday. Confirmed.
+
+John: Yes.
+
+Specialist: Emergency routing. You mentioned dispatch, then Mike. Can we get Mike's role title and confirm the chain?
+
+John: Sure. It goes: (1) Dispatch line at 404-555-0191, (2) Mike Harrington, Senior Tech, at 404-555-0842, (3) Branch Manager Lisa Chen at 404-555-0100.
+
+Specialist: Transfer timeout — how long before escalation?
+
+John: 45 seconds. If dispatch doesn't pick up in 45 seconds, move to Mike. Same for Mike to Lisa.
+
+Specialist: And if Lisa doesn't answer?
+
+John: Then Clara should tell the caller that emergency dispatch has been notified and someone will call back within 30 minutes. Log everything.
+
+Specialist: Got it. ServiceTrade constraint — never create sprinkler jobs via intake?
+
+John: Correct. Also: never create any job for unmonitored sites. Those have to be manually reviewed first.
+
+Specialist: That's new from the demo. Unmonitored sites — do we have a way to identify those?
+
+John: Yes, they'll say it. If a caller mentions a site that "isn't on contract" or "we don't have a monitoring agreement there" — flag it as unknown site, do not create a job.
+
+Specialist: Got it. Non-emergency after-hours — you mentioned inspection scheduling goes to Sarah?
+
+John: Yes, Sarah Kim. She handles all scheduling. After-hours non-emergency callers should be told scheduling will call them back next business day.
+
+Specialist: Anything else?
+
+John: Actually, one more — if a caller mentions they're calling about a city inspection or permit, that's always routed to our permits team, not dispatch. Never emergency, never after-hours urgent.
+
+Specialist: Noted. I think we have everything. We'll generate the updated agent config today.
+
+---
+END OF TRANSCRIPT

@@ -1,0 +1,40 @@
+{
+  "account_id": "account_004",
+  "company_name": "hours?",
+  "business_hours": {
+    "days": "Monday to Friday",
+    "start": "8 AM",
+    "end": "5 PM",
+    "timezone": "Eastern"
+  },
+  "office_address": "8 AM to 5 PM Eastern. We're in Miami.",
+  "services_supported": [
+    "fire protection",
+    "electrical"
+  ],
+  "emergency_definition": [
+    "panel fault"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Primary at 305-555-0234",
+    "order": [
+      "Contact at 305-555-0234",
+      "Contact at 305-555-0567",
+      "Contact at 305-555-0890"
+    ],
+    "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+  },
+  "non_emergency_routing_rules": "Take message and follow up during business hours",
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": 1,
+    "message_on_fail": "Emergency dispatch notified, someone will call you back within 30 minutes."
+  },
+  "integration_constraints": [
+    "never create an electrical job without confirming the service address is in our covera"
+  ],
+  "after_hours_flow_summary": "Greet caller, determine if emergency, collect name/number/address if emergency and attempt transfer. For non-emergency, collect info and confirm next-business-day follow-up.",
+  "office_hours_flow_summary": "Greet caller, understand purpose, collect name and number, route or transfer based on urgency. Confirm next steps.",
+  "questions_or_unknowns": [],
+  "notes": "Updated via onboarding call on 2026-03-04"
+}

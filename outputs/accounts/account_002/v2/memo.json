@@ -1,0 +1,38 @@
+{
+  "account_id": "account_002",
+  "company_name": "hours?",
+  "business_hours": {
+    "days": "Monday to Friday",
+    "start": null,
+    "end": null,
+    "timezone": "Central"
+  },
+  "office_address": "12 technicians. Our biggest headache is after-hours calls",
+  "services_supported": [
+    "fire alarm"
+  ],
+  "emergency_definition": [
+    "panel fault"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Primary at 817-555-0312",
+    "order": [
+      "Contact at 817-555-0312",
+      "Contact at 817-555-0788"
+    ],
+    "fallback": "Log emergency and notify ops. Callback within 20 minutes."
+  },
+  "non_emergency_routing_rules": "Take message and follow up during business hours",
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": 1,
+    "message_on_fail": "Emergency dispatch notified, someone will call you back within 20 minutes."
+  },
+  "integration_constraints": [
+    "never mention FieldEdge or any system name to callers"
+  ],
+  "after_hours_flow_summary": "Greet caller, determine if emergency, collect name/number/address if emergency and attempt transfer. For non-emergency, collect info and confirm next-business-day follow-up.",
+  "office_hours_flow_summary": "Greet caller, understand purpose, collect name and number, route or transfer based on urgency. Confirm next steps.",
+  "questions_or_unknowns": [],
+  "notes": "Updated via onboarding call on 2026-03-04"
+}

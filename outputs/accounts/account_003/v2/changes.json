@@ -1,0 +1,68 @@
+{
+  "account_id": "account_003",
+  "changelog_generated_at": "2026-03-04T16:51:26.525126Z",
+  "summary": "5 field(s) changed from v1 to v2",
+  "changes": [
+    {
+      "field": "business_hours",
+      "v1_value": {
+        "days": "Monday to Friday",
+        "start": "7 AM",
+        "end": "4:30 PM",
+        "timezone": "Pacific"
+      },
+      "v2_value": {
+        "days": "Monday through Friday",
+        "start": "7 AM",
+        "end": "4:30 PM",
+        "timezone": "Pacific"
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "emergency_routing_rules",
+      "v1_value": {
+        "primary_contact": null,
+        "order": [],
+        "fallback": "Log caller info and ensure follow-up"
+      },
+      "v2_value": {
+        "primary_contact": "Primary at 206-555-0450",
+        "order": [
+          "Contact at 206-555-0450",
+          "Contact at 206-555-0450",
+          "Contact at 206-555-0910"
+        ],
+        "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "integration_constraints",
+      "v1_value": [
+        "never create inspection jobs from phone intake"
+      ],
+      "v2_value": [
+        "never create inspection jobs from phone intake",
+        "never create any job for a site in Idaho without first noting it as out-of-primary-ter"
+      ],
+      "change_type": "updated"
+    },
+    {
+      "field": "notes",
+      "v1_value": "v1 extracted via rule-based mock extractor on 2026-03-04",
+      "v2_value": "Updated via onboarding call on 2026-03-04",
+      "change_type": "updated"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "v1_value": [
+        "Primary emergency contact not specified",
+        "Some routing details mentioned as pending — to be confirmed in onboarding"
+      ],
+      "v2_value": [],
+      "change_type": "updated"
+    }
+  ],
+  "change_source": "Onboarding call transcript (mock extraction)"
+}

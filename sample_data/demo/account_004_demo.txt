@@ -1,0 +1,52 @@
+DEMO CALL TRANSCRIPT
+Date: 2024-01-22
+Participants: Sales Rep, Prospect (Maria Gonzalez - Owner, SafeGuard Fire & Electrical)
+
+---
+
+Sales Rep: Hi Maria, thanks for joining. Tell me about SafeGuard.
+
+Maria: We do fire protection and electrical service for commercial buildings in Miami and South Florida. Family business, been around 25 years.
+
+Sales Rep: What challenges are you facing with calls?
+
+Maria: Language barrier sometimes — we have Spanish-speaking clients who struggle with our English-only answering. And after hours is just chaos. My husband takes calls on his cell phone and he can't sleep anymore.
+
+Sales Rep: Does Clara support Spanish?
+
+Sales Rep: Yes, Clara can handle bilingual calls. She can switch to Spanish when needed.
+
+Maria: That would be huge for us.
+
+Sales Rep: What counts as an emergency?
+
+Maria: Fire panel faults, active alarms, any electrical hazard — exposed wiring, power outages in a commercial building. Those are emergencies.
+
+Sales Rep: Business hours?
+
+Maria: Monday to Friday, 8 AM to 5 PM Eastern. We're in Miami.
+
+Sales Rep: After-hours routing?
+
+Maria: Right now it's just my husband's cell. We need to set up a proper rotation. That's something we'd need to finalize.
+
+Sales Rep: Makes sense for onboarding. Office address?
+
+Maria: 3390 NW 79th Avenue, Miami, FL 33122.
+
+Sales Rep: Do you use any field service software?
+
+Maria: We use Jobber. No special constraints.
+
+Sales Rep: Non-emergency after hours?
+
+Maria: Take a message, call back morning. For electrical non-emergencies, we sometimes schedule same-day if it's early enough.
+
+Sales Rep: We can program that logic in. Anything else?
+
+Maria: I really just need my husband to sleep again.
+
+Sales Rep: That's exactly what Clara is for.
+
+---
+END OF TRANSCRIPT

@@ -1,0 +1,182 @@
+[
+  {
+    "task_id": "TASK-0001",
+    "account_id": "account_001",
+    "company_name": "hours",
+    "pipeline": "Pipeline A - Demo",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.512135Z",
+    "notes": "Mock extraction. Questions: ['Some routing details mentioned as pending — to be confirmed in onboarding']"
+  },
+  {
+    "task_id": "TASK-0002",
+    "account_id": "account_001",
+    "company_name": "hours",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.515600Z",
+    "notes": "6 field(s) changed from v1 to v2"
+  },
+  {
+    "task_id": "TASK-0003",
+    "account_id": "account_002",
+    "company_name": "hours?",
+    "pipeline": "Pipeline A - Demo",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.518960Z",
+    "notes": "Mock extraction. Questions: ['Exact business hours (start/end times) not confirmed', 'Primary emergency contact not specified']"
+  },
+  {
+    "task_id": "TASK-0004",
+    "account_id": "account_002",
+    "company_name": "hours?",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.521486Z",
+    "notes": "6 field(s) changed from v1 to v2"
+  },
+  {
+    "task_id": "TASK-0005",
+    "account_id": "account_003",
+    "company_name": "hours?",
+    "pipeline": "Pipeline A - Demo",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.524336Z",
+    "notes": "Mock extraction. Questions: ['Primary emergency contact not specified', 'Some routing details mentioned as pending — to be confirmed in onboarding']"
+  },
+  {
+    "task_id": "TASK-0006",
+    "account_id": "account_003",
+    "company_name": "hours?",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.527643Z",
+    "notes": "5 field(s) changed from v1 to v2"
+  },
+  {
+    "task_id": "TASK-0007",
+    "account_id": "account_004",
+    "company_name": "hours?",
+    "pipeline": "Pipeline A - Demo",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.530279Z",
+    "notes": "Mock extraction. Questions: ['Primary emergency contact not specified']"
+  },
+  {
+    "task_id": "TASK-0008",
+    "account_id": "account_004",
+    "company_name": "hours?",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.532834Z",
+    "notes": "5 field(s) changed from v1 to v2"
+  },
+  {
+    "task_id": "TASK-0009",
+    "account_id": "account_005",
+    "company_name": "hours?",
+    "pipeline": "Pipeline A - Demo",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.536461Z",
+    "notes": "Mock extraction. Questions: []"
+  },
+  {
+    "task_id": "TASK-0010",
+    "account_id": "account_005",
+    "company_name": "hours?",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "completed",
+    "created_at": "2026-03-04T16:51:26.540286Z",
+    "notes": "3 field(s) changed from v1 to v2"
+  },
+  {
+    "task_id": "TASK-0011",
+    "account_id": "account_001",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline A - Demo",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:38.983158Z",
+    "notes": "'\\n  \"account_id\"'"
+  },
+  {
+    "task_id": "TASK-0012",
+    "account_id": "account_002",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline A - Demo",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:40.081962Z",
+    "notes": "'\\n  \"account_id\"'"
+  },
+  {
+    "task_id": "TASK-0013",
+    "account_id": "account_003",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline A - Demo",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:41.165170Z",
+    "notes": "'\\n  \"account_id\"'"
+  },
+  {
+    "task_id": "TASK-0014",
+    "account_id": "account_004",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline A - Demo",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:42.262567Z",
+    "notes": "'\\n  \"account_id\"'"
+  },
+  {
+    "task_id": "TASK-0015",
+    "account_id": "account_005",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline A - Demo",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:43.353647Z",
+    "notes": "'\\n  \"account_id\"'"
+  },
+  {
+    "task_id": "TASK-0016",
+    "account_id": "account_001",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:43.387444Z",
+    "notes": "Client.__init__() got an unexpected keyword argument 'proxies'"
+  },
+  {
+    "task_id": "TASK-0017",
+    "account_id": "account_002",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:44.485553Z",
+    "notes": "Client.__init__() got an unexpected keyword argument 'proxies'"
+  },
+  {
+    "task_id": "TASK-0018",
+    "account_id": "account_003",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:45.566966Z",
+    "notes": "Client.__init__() got an unexpected keyword argument 'proxies'"
+  },
+  {
+    "task_id": "TASK-0019",
+    "account_id": "account_004",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:46.645565Z",
+    "notes": "Client.__init__() got an unexpected keyword argument 'proxies'"
+  },
+  {
+    "task_id": "TASK-0020",
+    "account_id": "account_005",
+    "company_name": "Unknown",
+    "pipeline": "Pipeline B - Onboarding",
+    "status": "failed",
+    "created_at": "2026-03-04T18:15:47.731314Z",
+    "notes": "Client.__init__() got an unexpected keyword argument 'proxies'"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "account_id": "account_005",
+  "changelog_generated_at": "2026-03-04T16:51:26.537384Z",
+  "summary": "3 field(s) changed from v1 to v2",
+  "changes": [
+    {
+      "field": "emergency_routing_rules",
+      "v1_value": {
+        "primary_contact": "dispatch center",
+        "order": [
+          "dispatch center"
+        ],
+        "fallback": "Log caller info and ensure follow-up"
+      },
+      "v2_value": {
+        "primary_contact": "Primary at 312-555-0100",
+        "order": [
+          "Contact at 312-555-0100",
+          "Contact at 312-555-0782"
+        ],
+        "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "integration_constraints",
+      "v1_value": [],
+      "v2_value": [
+        "never just scheduled normally"
+      ],
+      "change_type": "updated"
+    },
+    {
+      "field": "notes",
+      "v1_value": "v1 extracted via rule-based mock extractor on 2026-03-04",
+      "v2_value": "Updated via onboarding call on 2026-03-04",
+      "change_type": "updated"
+    }
+  ],
+  "change_source": "Onboarding call transcript (mock extraction)"
+}

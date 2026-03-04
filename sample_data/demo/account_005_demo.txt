@@ -1,0 +1,50 @@
+DEMO CALL TRANSCRIPT
+Date: 2024-01-25
+Participants: Sales Rep, Prospect (Tom Bradley - COO, Midwest Fire Solutions)
+
+---
+
+Sales Rep: Tom, thanks for making time. Quick overview of Midwest Fire Solutions?
+
+Tom: Sure. We service fire suppression, sprinkler, and extinguisher systems in the Chicago metro area. About 20 techs, pretty high call volume.
+
+Sales Rep: What's driving you to look at a solution like Clara?
+
+Tom: We're growing fast and our receptionist is overwhelmed. We also have a lot of repeat callers who just want status updates on their inspections. Those calls shouldn't require a human.
+
+Sales Rep: How do you define emergencies?
+
+Tom: Fire suppression system activated, sprinkler discharge, fire alarm panel going critical. Also carbon monoxide detector alerts if it's a system we monitor.
+
+Sales Rep: Business hours?
+
+Tom: Monday through Saturday, 7 AM to 6 PM Central. We're in Chicago.
+
+Sales Rep: That's a 6-day schedule — good to know. After-hours on Sundays?
+
+Tom: We have an emergency-only on-call. Non-emergencies wait till Monday.
+
+Sales Rep: Who's the on-call contact?
+
+Tom: Goes to our dispatch center first — they're 24/7. Then escalates to the field supervisor on duty.
+
+Sales Rep: Do you use any specific software for job management?
+
+Tom: ServiceTrade. We have a rule — extinguisher recharge jobs cannot be created via phone intake. Has to come through our web form.
+
+Sales Rep: Got it. Office address?
+
+Tom: 1122 W. Washington Blvd, Chicago, IL 60607.
+
+Sales Rep: Transfer timeouts — any preference?
+
+Tom: We expect calls picked up within 45 seconds. If not, leave a message and dispatch notified automatically.
+
+Sales Rep: Perfect, very specific — that'll go right into the config.
+
+Tom: Good. We'd want a dashboard too, but I assume that's separate.
+
+Sales Rep: Clara comes with reporting. We'll dig into details in onboarding.
+
+---
+END OF TRANSCRIPT

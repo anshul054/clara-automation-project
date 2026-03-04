@@ -1,0 +1,52 @@
+DEMO CALL TRANSCRIPT
+Date: 2024-01-15
+Participants: Sales Rep (Clara), Prospect (John Miller - Operations Manager, FlameGuard Fire Protection)
+
+---
+
+Sales Rep: Thank you for joining us today, John. I'm excited to show you what Clara can do for FlameGuard.
+
+John: Sure, thanks. We've been struggling with our after-hours calls. Our technicians are getting overwhelmed with calls at 2 AM that turn out to be non-urgent.
+
+Sales Rep: That's exactly what Clara solves. Can you tell me a bit about your typical call volume and what kinds of calls you get?
+
+John: Sure. We handle fire suppression systems, sprinkler inspections, and alarm monitoring for commercial clients. We get maybe 30-40 calls a day during business hours, and then maybe 10-15 after hours. The after-hours ones are the problem — half of them are people asking about inspection scheduling which can wait until morning.
+
+Sales Rep: And what do you consider a true emergency?
+
+John: An active sprinkler discharge, a fire alarm going off that won't reset, or any situation where there's an actual fire or flood risk. That needs someone on-site within an hour.
+
+Sales Rep: Perfect. What are your business hours?
+
+John: Monday through Friday, 7 AM to 5 PM Eastern. We're in Atlanta, Georgia.
+
+Sales Rep: And when you do have an emergency after hours, how does your routing work today?
+
+John: We have an on-call rotation. Right now it goes to our dispatch line first, and if they don't pick up, it goes to our senior tech Mike. Then if Mike doesn't answer, it goes to the branch manager.
+
+Sales Rep: Got it. Do you use ServiceTrade for your job management?
+
+John: Yes, we do. We use it for everything except — we actually have a policy that we never create sprinkler-related jobs directly in ServiceTrade. Those have to go through our internal dispatch system first.
+
+Sales Rep: That's important, we'd note that as a constraint. Let me show you how Clara would handle a call...
+
+[Clara demo plays]
+
+John: That's impressive. How does it handle if someone is really upset?
+
+Sales Rep: Clara is trained to de-escalate and always confirm next steps so the caller never feels abandoned.
+
+John: We'd want to make sure inspection scheduling calls get routed to our office coordinator, Sarah.
+
+Sales Rep: Absolutely. That would be configured during onboarding. What's your office address?
+
+John: 4521 Peachtree Industrial Blvd, Atlanta, GA 30341.
+
+Sales Rep: Great. Any other questions before we wrap up?
+
+John: I think we'd need to figure out exact timeout rules for transfers. We haven't decided on that yet. But overall this looks promising.
+
+Sales Rep: Understood. We can nail that down during the onboarding session if you decide to move forward.
+
+---
+END OF TRANSCRIPT

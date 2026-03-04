@@ -1,0 +1,78 @@
+{
+  "account_id": "account_002",
+  "changelog_generated_at": "2026-03-04T16:51:26.519749Z",
+  "summary": "6 field(s) changed from v1 to v2",
+  "changes": [
+    {
+      "field": "business_hours",
+      "v1_value": {
+        "days": "Monday through Friday",
+        "start": null,
+        "end": null,
+        "timezone": "Central"
+      },
+      "v2_value": {
+        "days": "Monday to Friday",
+        "start": null,
+        "end": null,
+        "timezone": "Central"
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "call_transfer_rules",
+      "v1_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "message_on_fail": "I was unable to reach our team directly. Your information has been logged and someone will call you back shortly."
+      },
+      "v2_value": {
+        "timeout_seconds": null,
+        "retries": 1,
+        "message_on_fail": "Emergency dispatch notified, someone will call you back within 20 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "emergency_routing_rules",
+      "v1_value": {
+        "primary_contact": null,
+        "order": [],
+        "fallback": "Log caller info and ensure follow-up"
+      },
+      "v2_value": {
+        "primary_contact": "Primary at 817-555-0312",
+        "order": [
+          "Contact at 817-555-0312",
+          "Contact at 817-555-0788"
+        ],
+        "fallback": "Log emergency and notify ops. Callback within 20 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "integration_constraints",
+      "v1_value": [],
+      "v2_value": [
+        "never mention FieldEdge or any system name to callers"
+      ],
+      "change_type": "updated"
+    },
+    {
+      "field": "notes",
+      "v1_value": "v1 extracted via rule-based mock extractor on 2026-03-04",
+      "v2_value": "Updated via onboarding call on 2026-03-04",
+      "change_type": "updated"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "v1_value": [
+        "Exact business hours (start/end times) not confirmed",
+        "Primary emergency contact not specified"
+      ],
+      "v2_value": [],
+      "change_type": "updated"
+    }
+  ],
+  "change_source": "Onboarding call transcript (mock extraction)"
+}

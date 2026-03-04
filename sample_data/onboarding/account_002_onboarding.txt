@@ -1,0 +1,49 @@
+ONBOARDING CALL TRANSCRIPT
+Date: 2024-02-08
+Account: ShieldAlarm Systems (account_002)
+Participants: Clara Onboarding Specialist, Rebecca Torres
+
+---
+
+Specialist: Rebecca, let's confirm your configuration.
+
+Rebecca: Let's do it.
+
+Specialist: Business hours — Monday to Friday, 8 to 5 Central. Confirmed?
+
+Rebecca: Yes. Though we close at noon on the last Friday of every month for training. Can you handle that?
+
+Specialist: We'll flag that as a special case — the agent will default to after-hours flow on those afternoons.
+
+Rebecca: Perfect.
+
+Specialist: Emergency after-hours routing?
+
+Rebecca: (1) On-call dispatcher at 817-555-0312. (2) Lead tech on rotation — this week it's Carlos at 817-555-0788. We'll update that weekly.
+
+Specialist: Transfer timeout?
+
+Rebecca: 60 seconds. If no answer, tell the caller dispatch has been notified and will call back within 20 minutes.
+
+Specialist: Non-emergency after hours?
+
+Rebecca: Log name, number, and brief description. Call back next business day, or Monday if it's the weekend.
+
+Specialist: FieldEdge — any constraints we should note?
+
+Rebecca: No constraints. But I want Clara to never mention FieldEdge or any system name to callers.
+
+Specialist: Understood. Any specific greeting language?
+
+Rebecca: Start with "Thank you for calling ShieldAlarm, your trusted fire alarm experts." I want that phrase exactly.
+
+Specialist: Confirmed. Anything else?
+
+Rebecca: If someone calls and says they're a vendor or salesperson, Clara should politely decline and say we don't take vendor calls by phone. Direct them to our website.
+
+Specialist: Got it. That's a non-emergency deflection rule.
+
+Rebecca: Exactly.
+
+---
+END OF TRANSCRIPT

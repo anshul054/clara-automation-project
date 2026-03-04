@@ -1,0 +1,91 @@
+{
+  "account_id": "account_001",
+  "changelog_generated_at": "2026-03-04T16:51:26.513812Z",
+  "summary": "6 field(s) changed from v1 to v2",
+  "changes": [
+    {
+      "field": "business_hours",
+      "v1_value": {
+        "days": "Monday through Friday",
+        "start": "7 AM",
+        "end": "5 PM",
+        "timezone": "Eastern"
+      },
+      "v2_value": {
+        "days": "Monday to Friday",
+        "start": "7 AM",
+        "end": "5 PM",
+        "timezone": "Eastern"
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "call_transfer_rules",
+      "v1_value": {
+        "timeout_seconds": null,
+        "retries": null,
+        "message_on_fail": "I was unable to reach our team directly. Your information has been logged and someone will call you back shortly."
+      },
+      "v2_value": {
+        "timeout_seconds": null,
+        "retries": 1,
+        "message_on_fail": "Emergency dispatch notified, someone will call you back within 30 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "emergency_routing_rules",
+      "v1_value": {
+        "primary_contact": "first, and if they don't pick up, it goes to our senior tech",
+        "order": [
+          "first, and if they don't pick up, it goes to our senior tech"
+        ],
+        "fallback": "Log caller info and ensure follow-up"
+      },
+      "v2_value": {
+        "primary_contact": "Primary at 404-555-0191",
+        "order": [
+          "Contact at 404-555-0191",
+          "Contact at 404-555-0842",
+          "Contact at 404-555-0100"
+        ],
+        "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+      },
+      "change_type": "updated"
+    },
+    {
+      "field": "integration_constraints",
+      "v1_value": [
+        "never feels abandoned",
+        "never that we never create sprinkler-related jobs directly in ServiceTrade",
+        "never create sprinkler",
+        "never create sprinkler-related jobs directly in ServiceTrade"
+      ],
+      "v2_value": [
+        "never feels abandoned",
+        "never that we never create sprinkler-related jobs directly in ServiceTrade",
+        "never create sprinkler",
+        "never create sprinkler-related jobs directly in ServiceTrade",
+        "never create sprinkler jobs via intake?",
+        "never create any job for unmonitored sites",
+        "never emergency, never after-hours urgent"
+      ],
+      "change_type": "updated"
+    },
+    {
+      "field": "notes",
+      "v1_value": "v1 extracted via rule-based mock extractor on 2026-03-04",
+      "v2_value": "Updated via onboarding call on 2026-03-04",
+      "change_type": "updated"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "v1_value": [
+        "Some routing details mentioned as pending — to be confirmed in onboarding"
+      ],
+      "v2_value": [],
+      "change_type": "updated"
+    }
+  ],
+  "change_source": "Onboarding call transcript (mock extraction)"
+}

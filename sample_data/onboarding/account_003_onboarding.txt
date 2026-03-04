@@ -1,0 +1,41 @@
+ONBOARDING CALL TRANSCRIPT
+Date: 2024-02-10
+Account: Pacific Sprinkler Co (account_003)
+Participants: Clara Onboarding Specialist, David Chen
+
+---
+
+Specialist: David, let's finalize Pacific Sprinkler's configuration.
+
+David: Great, we've had some internal discussions since the demo.
+
+Specialist: Let's start with business hours.
+
+David: Monday through Friday, 7 AM to 4:30 PM Pacific. Confirmed.
+
+Specialist: On-call routing — you mentioned it varies by region. Can we lock that down?
+
+David: Yes. We decided to simplify it. One main on-call number for all regions: 206-555-0450. That's our regional dispatch center. They know the routing from there.
+
+Specialist: Good. So Clara always calls 206-555-0450 first?
+
+David: Yes. Then if no answer in 50 seconds, call our ops manager directly: 206-555-0910, that's me.
+
+Specialist: Timeout is 50 seconds — noted. Fallback message?
+
+David: "We've logged your emergency and a technician will contact you within 45 minutes."
+
+Specialist: ServiceTrade constraint — no inspection jobs via phone intake?
+
+David: Still correct. Also — we have a new constraint: never create any job for a site in Idaho without first noting it as out-of-primary-territory. Those need manager approval.
+
+Specialist: Got it. I'll flag Idaho sites in the notes field.
+
+David: One more thing — callers who mention "freeze damage" or "frozen pipe" during November through March should be routed as emergency regardless of whether they describe an active discharge. Winter protocol.
+
+Specialist: Winter emergency protocol for freeze damage mentions — confirmed. Effective November through March.
+
+David: Yes. Thanks — that's everything.
+
+---
+END OF TRANSCRIPT

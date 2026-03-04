@@ -1,0 +1,156 @@
+{
+  "name": "Clara AI Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start-node",
+      "name": "Start",
+      "type": "n8n-nodes-base.start",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "path": "demo-call",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-demo",
+      "name": "Webhook: Demo Call Upload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "webhookId": "clara-demo-webhook"
+    },
+    {
+      "parameters": {
+        "path": "onboarding-call",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-onboarding",
+      "name": "Webhook: Onboarding Call Upload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 420],
+      "webhookId": "clara-onboarding-webhook"
+    },
+    {
+      "parameters": {
+        "command": "=python3 scripts/pipeline_a.py --transcript {{ $json.transcript_path }} --account_id {{ $json.account_id }}"
+      },
+      "id": "run-pipeline-a",
+      "name": "Run Pipeline A (Demo → v1)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [560, 200]
+    },
+    {
+      "parameters": {
+        "command": "=python3 scripts/pipeline_b.py --transcript {{ $json.transcript_path }} --account_id {{ $json.account_id }}"
+      },
+      "id": "run-pipeline-b",
+      "name": "Run Pipeline B (Onboarding → v2)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [560, 420]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ 'outputs/accounts/' + $json.account_id + '/v1/memo.json' }}"
+      },
+      "id": "read-v1-memo",
+      "name": "Read v1 Memo",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [780, 200]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ 'outputs/accounts/' + $json.account_id + '/v2/changes.json' }}"
+      },
+      "id": "read-changelog",
+      "name": "Read Changelog",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [780, 420]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Log to task tracker\nconst task = {\n  task_id: `TASK-${Date.now()}`,\n  account_id: items[0].json.account_id,\n  pipeline: 'Pipeline A - Demo',\n  status: 'completed',\n  created_at: new Date().toISOString()\n};\nreturn [{ json: task }];"
+      },
+      "id": "log-task-a",
+      "name": "Log Task (Pipeline A)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1000, 200]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Log to task tracker\nconst task = {\n  task_id: `TASK-${Date.now()}`,\n  account_id: items[0].json.account_id,\n  pipeline: 'Pipeline B - Onboarding',\n  status: 'completed',\n  created_at: new Date().toISOString()\n};\nreturn [{ json: task }];"
+      },
+      "id": "log-task-b",
+      "name": "Log Task (Pipeline B)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1000, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"account_id\": \"{{ $json.account_id }}\", \"version\": \"v1\", \"message\": \"Pipeline A complete\" }"
+      },
+      "id": "respond-a",
+      "name": "Respond: Pipeline A Done",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1200, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"account_id\": \"{{ $json.account_id }}\", \"version\": \"v2\", \"message\": \"Pipeline B complete\" }"
+      },
+      "id": "respond-b",
+      "name": "Respond: Pipeline B Done",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1200, 420]
+    }
+  ],
+  "connections": {
+    "Webhook: Demo Call Upload": {
+      "main": [[{ "node": "Run Pipeline A (Demo → v1)", "type": "main", "index": 0 }]]
+    },
+    "Webhook: Onboarding Call Upload": {
+      "main": [[{ "node": "Run Pipeline B (Onboarding → v2)", "type": "main", "index": 0 }]]
+    },
+    "Run Pipeline A (Demo → v1)": {
+      "main": [[{ "node": "Read v1 Memo", "type": "main", "index": 0 }]]
+    },
+    "Run Pipeline B (Onboarding → v2)": {
+      "main": [[{ "node": "Read Changelog", "type": "main", "index": 0 }]]
+    },
+    "Read v1 Memo": {
+      "main": [[{ "node": "Log Task (Pipeline A)", "type": "main", "index": 0 }]]
+    },
+    "Read Changelog": {
+      "main": [[{ "node": "Log Task (Pipeline B)", "type": "main", "index": 0 }]]
+    },
+    "Log Task (Pipeline A)": {
+      "main": [[{ "node": "Respond: Pipeline A Done", "type": "main", "index": 0 }]]
+    },
+    "Log Task (Pipeline B)": {
+      "main": [[{ "node": "Respond: Pipeline B Done", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "clara-pipeline-v1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "description": "Clara AI: Demo Call -> v1 Agent, Onboarding -> v2 Agent"
+  },
+  "id": "clara-ai-pipeline",
+  "tags": ["clara", "ai", "automation"]
+}

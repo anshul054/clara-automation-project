@@ -1,0 +1,53 @@
+{
+  "account_id": "account_001",
+  "company_name": "hours",
+  "business_hours": {
+    "days": "Monday to Friday",
+    "start": "7 AM",
+    "end": "5 PM",
+    "timezone": "Eastern"
+  },
+  "office_address": "7 AM to 5 PM Eastern. We're in Atlanta, Georgia",
+  "services_supported": [
+    "fire suppression",
+    "fire protection",
+    "sprinkler",
+    "alarm monitoring",
+    "fire alarm",
+    "inspection"
+  ],
+  "emergency_definition": [
+    "active sprinkler discharge",
+    "fire alarm going off that won't reset",
+    "active sprinkler discharge, a fire alarm going off that won't reset, or any situation where there's an actual fire",
+    "flood risk"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Primary at 404-555-0191",
+    "order": [
+      "Contact at 404-555-0191",
+      "Contact at 404-555-0842",
+      "Contact at 404-555-0100"
+    ],
+    "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+  },
+  "non_emergency_routing_rules": "Take message and follow up during business hours",
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": 1,
+    "message_on_fail": "Emergency dispatch notified, someone will call you back within 30 minutes."
+  },
+  "integration_constraints": [
+    "never feels abandoned",
+    "never that we never create sprinkler-related jobs directly in ServiceTrade",
+    "never create sprinkler",
+    "never create sprinkler-related jobs directly in ServiceTrade",
+    "never create sprinkler jobs via intake?",
+    "never create any job for unmonitored sites",
+    "never emergency, never after-hours urgent"
+  ],
+  "after_hours_flow_summary": "Greet caller, determine if emergency, collect name/number/address if emergency and attempt transfer. For non-emergency, collect info and confirm next-business-day follow-up.",
+  "office_hours_flow_summary": "Greet caller, understand purpose, collect name and number, route or transfer based on urgency. Confirm next steps.",
+  "questions_or_unknowns": [],
+  "notes": "Updated via onboarding call on 2026-03-04"
+}

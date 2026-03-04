@@ -1,0 +1,44 @@
+DEMO CALL TRANSCRIPT
+Date: 2024-01-20
+Participants: Sales Rep, Prospect (David Chen - VP Operations, Pacific Sprinkler Co)
+
+---
+
+Sales Rep: Thanks for your time today, David. Tell me about Pacific Sprinkler.
+
+David: We're one of the larger sprinkler contractors in the Pacific Northwest. We cover Seattle, Portland, and parts of Idaho. Commercial and industrial clients mostly.
+
+Sales Rep: What's your biggest challenge with inbound calls?
+
+David: Volume. We get slammed during storm season when freeze damage hits. Our office staff can't keep up. And our after-hours routing is a mess — we have three different on-call lists depending on the region and nobody knows which list to use.
+
+Sales Rep: Interesting. How do you define an emergency?
+
+David: Active water discharge from a sprinkler system — that's always immediate. Also a system that's been tripped and can't be reset. Frozen or burst pipes during winter. That's it really.
+
+Sales Rep: Your business hours?
+
+David: Monday to Friday, 7 AM to 4:30 PM Pacific. We're based in Seattle, WA.
+
+Sales Rep: And the on-call routing — is it always the same number or does it vary?
+
+David: It varies by region. Seattle has one on-call, Portland has another. We haven't fully figured out how to hand that off. That's something we'd need to work through.
+
+Sales Rep: We can accommodate multi-region routing. Do you use ServiceTrade?
+
+David: Yes. One constraint — we never create inspection jobs from phone intake. Those have to go through the customer portal.
+
+Sales Rep: Got it. Address?
+
+David: 1840 Airport Way South, Seattle, WA 98134.
+
+Sales Rep: What about non-emergencies after hours?
+
+David: Log it, call them back during business hours. No exceptions. Callers get pushy sometimes but we can't staff it otherwise.
+
+Sales Rep: Clara handles that with empathy — acknowledges their frustration and reassures them.
+
+David: That sounds right. We'd need to discuss the multi-region piece more in onboarding.
+
+---
+END OF TRANSCRIPT

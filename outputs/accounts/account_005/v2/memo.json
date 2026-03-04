@@ -1,0 +1,42 @@
+{
+  "account_id": "account_005",
+  "company_name": "hours?",
+  "business_hours": {
+    "days": "Monday through Saturday",
+    "start": "7 AM",
+    "end": "6 PM",
+    "timezone": "Central"
+  },
+  "office_address": "25\nParticipants: Sales Rep, Prospect (Tom Bradley - COO, Midwest Fire Solutions)",
+  "services_supported": [
+    "fire suppression",
+    "sprinkler",
+    "fire alarm",
+    "extinguisher",
+    "inspection"
+  ],
+  "emergency_definition": [
+    "carbon monoxide"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Primary at 312-555-0100",
+    "order": [
+      "Contact at 312-555-0100",
+      "Contact at 312-555-0782"
+    ],
+    "fallback": "Log emergency and notify ops. Callback within 30 minutes."
+  },
+  "non_emergency_routing_rules": "Take message and follow up during business hours",
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": "I was unable to reach our team directly. Your information has been logged and someone will call you back shortly."
+  },
+  "integration_constraints": [
+    "never just scheduled normally"
+  ],
+  "after_hours_flow_summary": "Greet caller, determine if emergency, collect name/number/address if emergency and attempt transfer. For non-emergency, collect info and confirm next-business-day follow-up.",
+  "office_hours_flow_summary": "Greet caller, understand purpose, collect name and number, route or transfer based on urgency. Confirm next steps.",
+  "questions_or_unknowns": [],
+  "notes": "Updated via onboarding call on 2026-03-04"
+}

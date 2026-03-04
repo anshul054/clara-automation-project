@@ -1,0 +1,48 @@
+DEMO CALL TRANSCRIPT
+Date: 2024-01-18
+Participants: Sales Rep (Clara), Prospect (Rebecca Torres - Owner, ShieldAlarm Systems)
+
+---
+
+Sales Rep: Hi Rebecca, great to connect! Tell me about ShieldAlarm.
+
+Rebecca: We do commercial fire alarm installation and monitoring in the Dallas-Fort Worth area. We have about 12 technicians. Our biggest headache is after-hours calls — we pay a third-party answering service right now and they're terrible. They can never tell the difference between a real alarm issue and someone who just wants to schedule a routine test.
+
+Sales Rep: What counts as an emergency for you?
+
+Rebecca: A fire alarm that won't silence, any panel fault on a monitored system, or if a client says they smell smoke or see signs of fire. Those are go-right-now situations.
+
+Sales Rep: And your business hours?
+
+Rebecca: We're open Monday through Friday, 8 to 5 Central time.
+
+Sales Rep: When there's an emergency after hours, who gets called?
+
+Rebecca: Our on-call dispatcher, then the lead technician on rotation. We rotate weekly.
+
+Sales Rep: Do you use any field service software?
+
+Rebecca: We use FieldEdge for scheduling and invoicing. No constraints there, just standard stuff.
+
+Sales Rep: What about non-emergency after-hours calls?
+
+Rebecca: Take a message, call them back first thing in the morning. Unless it's Friday night — then Monday morning.
+
+Sales Rep: Makes sense. What's your main office location?
+
+Rebecca: 7200 Airport Freeway, Fort Worth, TX 76180.
+
+Sales Rep: Great. How many calls do you get after hours typically?
+
+Rebecca: Maybe 5-8 a night. But even one bad experience costs us a client, so we take it seriously.
+
+Sales Rep: Clara handles this exactly right. Any specific features you'd want?
+
+Rebecca: I'd want it to confirm with the caller that help is on the way. And never leave them on hold — if the transfer doesn't work, say something and give them a next step.
+
+Sales Rep: That's built in. We also log everything for you.
+
+Rebecca: Good. We'll need to think about pricing but the demo looks solid.
+
+---
+END OF TRANSCRIPT

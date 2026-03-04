@@ -1,0 +1,41 @@
+ONBOARDING CALL TRANSCRIPT
+Date: 2024-02-14
+Account: Midwest Fire Solutions (account_005)
+Participants: Clara Onboarding Specialist, Tom Bradley
+
+---
+
+Specialist: Tom, let's lock down Midwest Fire Solutions configuration.
+
+Tom: Let's go.
+
+Specialist: Business hours — Monday through Saturday, 7 AM to 6 PM Central?
+
+Tom: Correct. Sundays are emergency-only on-call.
+
+Specialist: Emergency routing — dispatch center first, then field supervisor?
+
+Tom: Yes. Dispatch center: 312-555-0100, available 24/7. Field supervisor on-call: 312-555-0782 — that's our rotating supervisor line, it gets forwarded to whoever is on duty.
+
+Specialist: Transfer timeout — 45 seconds?
+
+Tom: Yes. 45 seconds. If no answer from dispatch, go to field supervisor. If neither, message the caller and auto-notify our ops email: ops@midwestfiresolutions.com.
+
+Specialist: ServiceTrade — extinguisher recharge jobs can't come from phone intake?
+
+Tom: Correct. Also: inspection jobs for schools and government buildings must be flagged as priority and sent to our compliance team — never just scheduled normally.
+
+Specialist: School and government = priority + compliance team flag. Got it.
+
+Tom: And carbon monoxide alerts — those are always emergency, 24/7, regardless of what time or day.
+
+Specialist: Confirmed. CO alerts are always emergency.
+
+Tom: One last thing — we want Clara to say "Midwest Fire Solutions, protecting Chicago since 2003" in the greeting. That's our tagline.
+
+Specialist: Noted — we'll include that in the greeting script.
+
+Tom: Great. That's everything.
+
+---
+END OF TRANSCRIPT

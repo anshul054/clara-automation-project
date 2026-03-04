@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clara AI — Pipeline Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+    
+    header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 24px 32px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; gap: 16px; }
+    .logo { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    header h1 { font-size: 22px; font-weight: 700; color: #f1f5f9; }
+    header p { font-size: 13px; color: #64748b; margin-top: 2px; }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px; }
+    
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    .stat-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .stat-value { font-size: 32px; font-weight: 700; color: #f1f5f9; }
+    .stat-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .stat-card.green .stat-value { color: #34d399; }
+    .stat-card.purple .stat-value { color: #a78bfa; }
+    .stat-card.blue .stat-value { color: #60a5fa; }
+    .stat-card.orange .stat-value { color: #fb923c; }
+
+    .section-title { font-size: 16px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+    
+    .accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .account-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; overflow: hidden; transition: border-color 0.2s; }
+    .account-card:hover { border-color: #6366f1; }
+    .account-header { padding: 16px 20px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: flex-start; }
+    .account-name { font-weight: 600; font-size: 15px; color: #f1f5f9; }
+    .account-id { font-size: 11px; color: #475569; font-family: monospace; margin-top: 2px; }
+    .version-badges { display: flex; gap: 6px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+    .badge.v1 { background: #1d4ed820; color: #60a5fa; border: 1px solid #1d4ed8; }
+    .badge.v2 { background: #16653420; color: #34d399; border: 1px solid #166534; }
+    .badge.pending { background: #92400e20; color: #fb923c; border: 1px solid #92400e; }
+    
+    .account-body { padding: 16px 20px; }
+    .field-row { display: flex; margin-bottom: 8px; font-size: 13px; }
+    .field-label { color: #64748b; min-width: 130px; flex-shrink: 0; }
+    .field-value { color: #cbd5e1; }
+    .field-value.missing { color: #475569; font-style: italic; }
+    .field-value.warn { color: #fb923c; }
+    
+    .changes-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #334155; }
+    .changes-title { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .change-item { display: flex; align-items: center; gap-6px; font-size: 12px; margin-bottom: 4px; gap: 6px; }
+    .change-icon { font-size: 10px; }
+    .change-field { color: #94a3b8; font-family: monospace; }
+    .change-type { font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+    .change-type.updated { background: #1e3a5f; color: #60a5fa; }
+    .change-type.added { background: #14532d; color: #34d399; }
+    
+    .questions-box { margin-top: 10px; background: #1a1f2e; border: 1px solid #451a03; border-radius: 8px; padding: 10px 12px; }
+    .questions-title { font-size: 11px; color: #fb923c; font-weight: 600; margin-bottom: 6px; }
+    .question-item { font-size: 12px; color: #94a3b8; margin-bottom: 3px; }
+    .question-item::before { content: "⚠ "; color: #f59e0b; }
+    
+    .tasks-table { background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden; margin-bottom: 32px; }
+    .tasks-table table { width: 100%; border-collapse: collapse; }
+    .tasks-table th { background: #0f172a; padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tasks-table td { padding: 12px 16px; font-size: 13px; border-top: 1px solid #334155; }
+    .tasks-table tr:hover td { background: #1a2540; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .status-dot.completed { background: #34d399; }
+    .status-dot.failed { background: #f87171; }
+    .status-dot.pending { background: #fb923c; }
+    
+    .how-to { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+    .how-to h3 { font-size: 16px; font-weight: 600; color: #f1f5f9; margin-bottom: 16px; }
+    .step { display: flex; gap: 12px; margin-bottom: 14px; }
+    .step-num { width: 24px; height: 24px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+    .step-content { flex: 1; }
+    .step-title { font-size: 14px; font-weight: 600; color: #e2e8f0; margin-bottom: 2px; }
+    .step-desc { font-size: 13px; color: #64748b; }
+    code { background: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; color: #a5b4fc; }
+
+    .load-section { text-align: center; padding: 60px 20px; }
+    .load-section h2 { font-size: 20px; color: #64748b; margin-bottom: 12px; }
+    .load-section p { font-size: 14px; color: #475569; }
+    
+    .btn { display: inline-block; padding: 10px 20px; background: #6366f1; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: #4f46e5; }
+    .file-input { display: none; }
+    label.btn { cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .accounts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔥</div>
+  <div>
+    <h1>Clara AI — Pipeline Dashboard</h1>
+    <p>Demo Call → v1 Agent → Onboarding → v2 Agent</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- How to load data -->
+  <div id="how-to-section" class="how-to">
+    <h3>📂 Load Your Pipeline Outputs</h3>
+    <p style="color:#64748b; font-size:13px; margin-bottom:20px;">
+      After running the pipeline, load your output files below to view the dashboard.
+    </p>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Run the batch pipeline</div>
+        <div class="step-desc"><code>python scripts/run_batch.py</code> — this processes all 10 transcripts</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Load output files</div>
+        <div class="step-desc">Click the button below and select all JSON files from your <code>outputs/accounts/</code> and <code>changelog/</code> folders</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Explore results</div>
+        <div class="step-desc">View account cards, v1→v2 diffs, open questions, and task log</div>
+      </div>
+    </div>
+    <br>
+    <label class="btn" for="file-upload">📁 Load Output Files</label>
+    <input type="file" id="file-upload" class="file-input" multiple accept=".json" />
+    <button class="btn" style="background:#374151; margin-left:10px;" onclick="loadSampleData()">👁 Preview with Sample Data</button>
+  </div>
+
+  <!-- Stats -->
+  <div id="stats-section" style="display:none;">
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-label">Accounts Processed</div>
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-sub">total accounts</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">v1 Agents Generated</div>
+        <div class="stat-value" id="stat-v1">0</div>
+        <div class="stat-sub">from demo calls</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">v2 Agents Updated</div>
+        <div class="stat-value" id="stat-v2">0</div>
+        <div class="stat-sub">from onboarding</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-label">Open Questions</div>
+        <div class="stat-value" id="stat-questions">0</div>
+        <div class="stat-sub">flagged unknowns</div>
+      </div>
+    </div>
+
+    <div class="section-title">Account Cards</div>
+    <div class="accounts-grid" id="accounts-grid"></div>
+
+    <div class="section-title">Task Log</div>
+    <div class="tasks-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Task ID</th>
+            <th>Account</th>
+            <th>Company</th>
+            <th>Pipeline</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Storage for loaded data
+  const data = { accounts: {}, tasks: [] };
+
+  document.getElementById('file-upload').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files);
+    await processFiles(files);
+  });
+
+  async function processFiles(files) {
+    for (const file of files) {
+      const text = await file.text();
+      try {
+        const json = JSON.parse(text);
+        const path = file.name;
+
+        if (path === 'tasks.json' || (json[0] && json[0].task_id)) {
+          data.tasks = json;
+        } else if (json.account_id) {
+          const id = json.account_id;
+          if (!data.accounts[id]) data.accounts[id] = {};
+          
+          if (json.changes !== undefined) {
+            data.accounts[id].changelog = json;
+          } else if (json.agent_name) {
+            if (json.version === 'v1') data.accounts[id].v1_spec = json;
+            else data.accounts[id].v2_spec = json;
+          } else {
+            if (path.includes('v2') || (json.version === 'v2')) {
+              data.accounts[id].v2_memo = json;
+            } else {
+              data.accounts[id].v1_memo = json;
+            }
+            // Detect version from path if not in json
+            if (!data.accounts[id].v1_memo && !data.accounts[id].v2_memo) {
+              data.accounts[id].v1_memo = json;
+            }
+          }
+        }
+      } catch(e) {
+        console.warn('Could not parse', file.name, e);
+      }
+    }
+    renderDashboard();
+  }
+
+  function loadSampleData() {
+    // Inject realistic sample data for preview
+    data.accounts = {
+      account_001: {
+        v1_memo: {
+          account_id: "account_001", company_name: "FlameGuard Fire Protection",
+          business_hours: { days: "Monday-Friday", start: "7:00 AM", end: "5:00 PM", timezone: "Eastern" },
+          office_address: "4521 Peachtree Industrial Blvd, Atlanta, GA 30341",
+          services_supported: ["fire suppression", "sprinkler inspections", "alarm monitoring"],
+          emergency_definition: ["active sprinkler discharge", "fire alarm won't reset", "fire or flood risk"],
+          emergency_routing_rules: { primary_contact: "dispatch line", order: ["dispatch", "Mike (Senior Tech)", "Branch Manager"], fallback: "notify ops" },
+          integration_constraints: ["never create sprinkler jobs in ServiceTrade"],
+          questions_or_unknowns: ["transfer timeout not decided"]
+        },
+        v2_memo: {
+          account_id: "account_001", company_name: "FlameGuard Fire Protection",
+          business_hours: { days: "Monday-Friday", start: "7:30 AM", end: "5:00 PM", timezone: "Eastern" },
+          office_address: "4521 Peachtree Industrial Blvd, Atlanta, GA 30341",
+          emergency_routing_rules: { primary_contact: "dispatch at 404-555-0191", order: ["Dispatch 404-555-0191", "Mike Harrington 404-555-0842", "Lisa Chen 404-555-0100"], fallback: "log and call back in 30 min" },
+          call_transfer_rules: { timeout_seconds: 45, retries: 1, message_on_fail: "Emergency dispatch notified, callback in 30 minutes." },
+          integration_constraints: ["never create sprinkler jobs in ServiceTrade", "never create jobs for unmonitored sites"],
+          questions_or_unknowns: []
+        },
+        changelog: {
+          account_id: "account_001", summary: "4 field(s) changed from v1 to v2",
+          changes: [
+            { field: "business_hours.start", change_type: "updated", v1_value: "7:00 AM", v2_value: "7:30 AM" },
+            { field: "call_transfer_rules", change_type: "added", v1_value: null, v2_value: { timeout_seconds: 45 } },
+            { field: "emergency_routing_rules.order", change_type: "updated" },
+            { field: "integration_constraints", change_type: "updated" }
+          ]
+        }
+      },
+      account_002: {
+        v1_memo: {
+          account_id: "account_002", company_name: "ShieldAlarm Systems",
+          business_hours: { days: "Monday-Friday", start: "8:00 AM", end: "5:00 PM", timezone: "Central" },
+          office_address: "7200 Airport Freeway, Fort Worth, TX 76180",
+          services_supported: ["fire alarm installation", "alarm monitoring"],
+          emergency_definition: ["fire alarm won't silence", "panel fault on monitored system", "smell smoke or signs of fire"],
+          questions_or_unknowns: []
+        },
+        v2_memo: {
+          account_id: "account_002", company_name: "ShieldAlarm Systems",
+          business_hours: { days: "Monday-Friday (noon close last Friday/month)", start: "8:00 AM", end: "5:00 PM", timezone: "Central" },
+          call_transfer_rules: { timeout_seconds: 60, message_on_fail: "Dispatch notified, callback in 20 minutes." },
+          integration_constraints: ["never mention FieldEdge to callers", "deflect vendor/salesperson calls to website"],
+          questions_or_unknowns: []
+        },
+        changelog: {
+          account_id: "account_002", summary: "3 field(s) changed from v1 to v2",
+          changes: [
+            { field: "business_hours.days", change_type: "updated" },
+            { field: "call_transfer_rules", change_type: "added" },
+            { field: "integration_constraints", change_type: "added" }
+          ]
+        }
+      },
+      account_003: { v1_memo: { account_id: "account_003", company_name: "Pacific Sprinkler Co", business_hours: { days: "Monday-Friday", start: "7:00 AM", end: "4:30 PM", timezone: "Pacific" }, questions_or_unknowns: ["multi-region routing not finalized"] }, v2_memo: { account_id: "account_003", company_name: "Pacific Sprinkler Co", questions_or_unknowns: [] }, changelog: { account_id: "account_003", summary: "3 field(s) changed from v1 to v2", changes: [{ field: "emergency_routing_rules", change_type: "updated" }, { field: "integration_constraints", change_type: "updated" }, { field: "notes", change_type: "added" }] } },
+      account_004: { v1_memo: { account_id: "account_004", company_name: "SafeGuard Fire & Electrical", business_hours: { days: "Monday-Friday", start: "8:00 AM", end: "5:00 PM", timezone: "Eastern" }, questions_or_unknowns: ["on-call rotation not finalized"] }, v2_memo: { account_id: "account_004", company_name: "SafeGuard Fire & Electrical", questions_or_unknowns: [] }, changelog: { account_id: "account_004", summary: "5 field(s) changed from v1 to v2", changes: [{ field: "emergency_routing_rules", change_type: "updated" }, { field: "call_transfer_rules", change_type: "added" }, { field: "integration_constraints", change_type: "updated" }, { field: "notes", change_type: "added" }, { field: "non_emergency_routing_rules", change_type: "updated" }] } },
+      account_005: { v1_memo: { account_id: "account_005", company_name: "Midwest Fire Solutions", business_hours: { days: "Monday-Saturday", start: "7:00 AM", end: "6:00 PM", timezone: "Central" }, questions_or_unknowns: [] }, v2_memo: { account_id: "account_005", company_name: "Midwest Fire Solutions", questions_or_unknowns: [] }, changelog: { account_id: "account_005", summary: "4 field(s) changed from v1 to v2", changes: [{ field: "emergency_routing_rules", change_type: "updated" }, { field: "call_transfer_rules", change_type: "updated" }, { field: "integration_constraints", change_type: "updated" }, { field: "notes", change_type: "added" }] } }
+    };
+    data.tasks = [
+      { task_id: "TASK-0001", account_id: "account_001", company_name: "FlameGuard Fire Protection", pipeline: "Pipeline A - Demo", status: "completed", created_at: "2024-02-01T10:00:00Z" },
+      { task_id: "TASK-0002", account_id: "account_002", company_name: "ShieldAlarm Systems", pipeline: "Pipeline A - Demo", status: "completed", created_at: "2024-02-01T10:05:00Z" },
+      { task_id: "TASK-0003", account_id: "account_003", company_name: "Pacific Sprinkler Co", pipeline: "Pipeline A - Demo", status: "completed", created_at: "2024-02-01T10:10:00Z" },
+      { task_id: "TASK-0004", account_id: "account_004", company_name: "SafeGuard Fire & Electrical", pipeline: "Pipeline A - Demo", status: "completed", created_at: "2024-02-01T10:15:00Z" },
+      { task_id: "TASK-0005", account_id: "account_005", company_name: "Midwest Fire Solutions", pipeline: "Pipeline A - Demo", status: "completed", created_at: "2024-02-01T10:20:00Z" },
+      { task_id: "TASK-0006", account_id: "account_001", company_name: "FlameGuard Fire Protection", pipeline: "Pipeline B - Onboarding", status: "completed", created_at: "2024-02-05T14:00:00Z" },
+      { task_id: "TASK-0007", account_id: "account_002", company_name: "ShieldAlarm Systems", pipeline: "Pipeline B - Onboarding", status: "completed", created_at: "2024-02-08T14:30:00Z" },
+      { task_id: "TASK-0008", account_id: "account_003", company_name: "Pacific Sprinkler Co", pipeline: "Pipeline B - Onboarding", status: "completed", created_at: "2024-02-10T11:00:00Z" },
+      { task_id: "TASK-0009", account_id: "account_004", company_name: "SafeGuard Fire & Electrical", pipeline: "Pipeline B - Onboarding", status: "completed", created_at: "2024-02-12T13:00:00Z" },
+      { task_id: "TASK-0010", account_id: "account_005", company_name: "Midwest Fire Solutions", pipeline: "Pipeline B - Onboarding", status: "completed", created_at: "2024-02-14T16:00:00Z" }
+    ];
+    renderDashboard();
+  }
+
+  function renderDashboard() {
+    document.getElementById('how-to-section').style.display = 'none';
+    document.getElementById('stats-section').style.display = 'block';
+
+    const accounts = Object.values(data.accounts);
+    const v1Count = accounts.filter(a => a.v1_memo).length;
+    const v2Count = accounts.filter(a => a.v2_memo).length;
+    const qCount = accounts.reduce((sum, a) => sum + ((a.v2_memo || a.v1_memo)?.questions_or_unknowns?.length || 0), 0);
+
+    document.getElementById('stat-total').textContent = accounts.length;
+    document.getElementById('stat-v1').textContent = v1Count;
+    document.getElementById('stat-v2').textContent = v2Count;
+    document.getElementById('stat-questions').textContent = qCount;
+
+    renderAccountCards();
+    renderTasks();
+  }
+
+  function renderAccountCards() {
+    const grid = document.getElementById('accounts-grid');
+    grid.innerHTML = '';
+
+    for (const [id, account] of Object.entries(data.accounts)) {
+      const memo = account.v2_memo || account.v1_memo || {};
+      const v1 = account.v1_memo;
+      const v2 = account.v2_memo;
+      const changelog = account.changelog;
+      const questions = memo.questions_or_unknowns || [];
+      const bh = memo.business_hours || {};
+
+      const card = document.createElement('div');
+      card.className = 'account-card';
+      card.innerHTML = `
+        <div class="account-header">
+          <div>
+            <div class="account-name">${memo.company_name || 'Unknown Company'}</div>
+            <div class="account-id">${id}</div>
+          </div>
+          <div class="version-badges">
+            ${v1 ? '<span class="badge v1">v1</span>' : ''}
+            ${v2 ? '<span class="badge v2">v2</span>' : '<span class="badge pending">pending</span>'}
+          </div>
+        </div>
+        <div class="account-body">
+          <div class="field-row">
+            <span class="field-label">Hours</span>
+            <span class="field-value ${!bh.days ? 'missing' : ''}">${bh.days ? `${bh.days}, ${bh.start}–${bh.end} ${bh.timezone}` : 'Not specified'}</span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Services</span>
+            <span class="field-value ${!(memo.services_supported?.length) ? 'missing' : ''}">${memo.services_supported?.join(', ') || 'Not specified'}</span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Address</span>
+            <span class="field-value ${!memo.office_address ? 'missing' : ''}">${memo.office_address || 'Not specified'}</span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Constraints</span>
+            <span class="field-value ${!(memo.integration_constraints?.length) ? 'missing' : ''}">${memo.integration_constraints?.length ? memo.integration_constraints.length + ' rule(s)' : 'None'}</span>
+          </div>
+          ${changelog ? `
+          <div class="changes-section">
+            <div class="changes-title">v1 → v2 Changes (${changelog.changes?.length || 0})</div>
+            ${(changelog.changes || []).slice(0,4).map(c => `
+              <div class="change-item">
+                <span class="change-field">${c.field}</span>
+                <span class="change-type ${c.change_type}">${c.change_type}</span>
+              </div>
+            `).join('')}
+            ${(changelog.changes?.length || 0) > 4 ? `<div style="font-size:11px;color:#475569;margin-top:4px;">+${changelog.changes.length - 4} more</div>` : ''}
+          </div>` : ''}
+          ${questions.length > 0 ? `
+          <div class="questions-box">
+            <div class="questions-title">⚠ Open Questions (${questions.length})</div>
+            ${questions.map(q => `<div class="question-item">${q}</div>`).join('')}
+          </div>` : ''}
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  function renderTasks() {
+    const tbody = document.getElementById('tasks-tbody');
+    tbody.innerHTML = '';
+    for (const task of data.tasks) {
+      const tr = document.createElement('tr');
+      const date = new Date(task.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      tr.innerHTML = `
+        <td style="font-family:monospace;color:#a78bfa;">${task.task_id}</td>
+        <td style="color:#94a3b8;">${task.account_id}</td>
+        <td>${task.company_name}</td>
+        <td style="color:#64748b;">${task.pipeline}</td>
+        <td><span class="status-dot ${task.status}"></span>${task.status}</td>
+        <td style="color:#475569;">${date}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+</script>
+</body>
+</html>

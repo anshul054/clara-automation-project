@@ -1,0 +1,43 @@
+ONBOARDING CALL TRANSCRIPT
+Date: 2024-02-12
+Account: SafeGuard Fire & Electrical (account_004)
+Participants: Clara Onboarding Specialist, Maria Gonzalez
+
+---
+
+Specialist: Maria, let's confirm your setup. Thank you again for choosing Clara.
+
+Maria: Of course! My husband is so relieved.
+
+Specialist: Business hours — Monday to Friday, 8 AM to 5 PM Eastern?
+
+Maria: Yes. Confirmed.
+
+Specialist: After-hours emergency routing — you mentioned your husband. Do we have a number and name?
+
+Maria: His name is Carlos Gonzalez. His cell is 305-555-0234. That's the primary emergency contact. We've hired a part-time on-call tech too — Ricardo at 305-555-0567. He's backup after Carlos.
+
+Specialist: Transfer timeout?
+
+Maria: Give it 60 seconds. If Carlos doesn't pick up, try Ricardo. If Ricardo doesn't pick up after another 60 seconds, tell the caller we'll have someone call back in 30 minutes and to call 911 if there's immediate danger.
+
+Specialist: Bilingual handling — Spanish?
+
+Maria: Yes. If the caller speaks Spanish, switch to Spanish for the entire call.
+
+Specialist: Got it. Jobber — any constraints?
+
+Maria: Don't mention Jobber to callers. And never create an electrical job without confirming the service address is in our coverage zone: Miami-Dade and Broward counties only.
+
+Specialist: Coverage zone check — Miami-Dade and Broward only. Got it.
+
+Maria: Also — if someone calls about a permit inspection, that goes to me directly: 305-555-0890. Not Carlos, not Ricardo.
+
+Specialist: Permit calls route to Maria at 305-555-0890. Got it.
+
+Maria: That's everything I think.
+
+Specialist: Perfect. The updated agent will be ready within 24 hours.
+
+---
+END OF TRANSCRIPT

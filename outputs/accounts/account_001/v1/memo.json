@@ -1,0 +1,50 @@
+{
+  "account_id": "account_001",
+  "company_name": "hours",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "7 AM",
+    "end": "5 PM",
+    "timezone": "Eastern"
+  },
+  "office_address": "7 AM to 5 PM Eastern. We're in Atlanta, Georgia",
+  "services_supported": [
+    "fire suppression",
+    "fire protection",
+    "sprinkler",
+    "alarm monitoring",
+    "fire alarm",
+    "inspection"
+  ],
+  "emergency_definition": [
+    "active sprinkler discharge",
+    "fire alarm going off that won't reset",
+    "active sprinkler discharge, a fire alarm going off that won't reset, or any situation where there's an actual fire",
+    "flood risk"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "first, and if they don't pick up, it goes to our senior tech",
+    "order": [
+      "first, and if they don't pick up, it goes to our senior tech"
+    ],
+    "fallback": "Log caller info and ensure follow-up"
+  },
+  "non_emergency_routing_rules": "Take message and follow up during business hours",
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": "I was unable to reach our team directly. Your information has been logged and someone will call you back shortly."
+  },
+  "integration_constraints": [
+    "never feels abandoned",
+    "never that we never create sprinkler-related jobs directly in ServiceTrade",
+    "never create sprinkler",
+    "never create sprinkler-related jobs directly in ServiceTrade"
+  ],
+  "after_hours_flow_summary": "Greet caller, determine if emergency, collect name/number/address if emergency and attempt transfer. For non-emergency, collect info and confirm next-business-day follow-up.",
+  "office_hours_flow_summary": "Greet caller, understand purpose, collect name and number, route or transfer based on urgency. Confirm next steps.",
+  "questions_or_unknowns": [
+    "Some routing details mentioned as pending — to be confirmed in onboarding"
+  ],
+  "notes": "v1 extracted via rule-based mock extractor on 2026-03-04"
+}
